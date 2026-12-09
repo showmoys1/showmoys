@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | MOYS</title>
+<meta name="claude:search" content="영상 프로덕션 MOYS의 문의 페이지. 뷰파인더 모양의 해질녘 색 제목 띠 아래 왼쪽에 이메일, 주소, 사업자등록번호, YouTube가 있고 오른쪽에 이름, 연락처, 영상 분야, 일정, 예산, 내용을 적는 문의 양식이 있습니다. 양식을 채우면 메일 앱에 내용이 채워져 열립니다. 견적 문의, 연락처 페이지.">
+<meta name="description" content="MOYS 영상 제작 문의">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+
+<header class="top">
+  <a class="logo" href="index.html" aria-label="MOYS 홈"><i></i>MOYS</a>
+  <nav class="nav">
+    <a href="works.html" data-nav="works">Works</a>
+    <a href="about.html" data-nav="about">About</a>
+    <a href="process.html" data-nav="process">Process</a>
+    <a href="contact.html" data-nav="contact">Contact</a>
+  </nav>
+</header>
+
+<section class="phero">
+  <div class="vf" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+  <div class="hud" aria-hidden="true"><span class="rec"><i></i>REC</span><span data-tc>00:00:00:00</span></div>
+  <div class="wrap">
+    <h1>Contact</h1>
+    <p>어떤 영상이든 먼저 이야기해 주세요. 아이디어가 아직 없어도 괜찮습니다.</p>
+  </div>
+</section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);align-items:start}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+.info .big{display:block;margin-top:10px;font:800 clamp(24px,3vw,34px)/1.2 Archivo,sans-serif;text-decoration:none;overflow-wrap:anywhere}
+.info .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.info .btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.info dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 20px;margin:36px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.info dt{font-weight:700}
+.info dd{margin:0;color:var(--mute)}
+.label{font-size:14px;font-weight:700;color:var(--mute)}
+form{border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,36px);display:grid;gap:18px;background:var(--card)}
+form h2{font-size:clamp(26px,3vw,34px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:6px}
+.f label,.f legend{font-size:15px;font-weight:700;padding:0}
+.f label b,.f legend b{color:var(--red)}
+.f input,.f textarea{width:100%;font-size:16px;line-height:1.5;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+.f input:focus,.f textarea:focus{border-color:var(--ink);outline:none}
+.f textarea{min-height:150px;resize:vertical}
+fieldset.f{border:0;margin:0;padding:0}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.kinds label{position:relative;font-weight:600}
+.kinds input{position:absolute;opacity:0;width:1px;height:1px}
+.kinds span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+.kinds input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kinds input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.err{color:var(--red);font-size:14px;font-weight:600;min-height:1em;margin:0}
+.send{justify-self:start;background:var(--red);border-color:var(--red);color:#fff}
+.send:hover{background:#111;border-color:#111}
+.done{display:none;border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.done.on{display:block}
+.done p{margin:0 0 12px}
+.done .btn{min-height:44px}
+</style>
+<section class="band">
+  <div class="wrap ct">
+    <div class="info">
+      <span class="label">이메일</span>
+      <a class="big" href="mailto:showmoys1@gmail.com">showmoys1@gmail.com</a>
+      <div class="row">
+        <button class="btn" type="button" data-copy="showmoys1@gmail.com">이메일 복사</button>
+        <a class="btn" href="https://www.youtube.com/@moys1-s3r" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+      <dl>
+        <dt>회사</dt><dd>MOYS</dd>
+        <dt>주소</dt><dd>경기도 파주시 동패로63번길 11</dd>
+        <dt>사업자등록번호</dt><dd>826-01-03628</dd>
+        <dt>분야</dt><dd>뮤직비디오, 커머셜, AI 영상</dd>
+      </dl>
+    </div>
+
+    <form id="form" novalidate>
+      <h2>프로젝트 문의</h2>
+      <div class="two">
+        <div class="f"><label for="q-name">이름 <b>*</b></label><input id="q-name" name="name" autocomplete="name"></div>
+        <div class="f"><label for="q-org">회사·소속</label><input id="q-org" name="org" autocomplete="organization"></div>
+      </div>
+      <div class="f"><label for="q-reach">연락받을 이메일 또는 전화번호 <b>*</b></label><input id="q-reach" name="reach" autocomplete="email"></div>
+      <fieldset class="f">
+        <legend>영상 분야</legend>
+        <div class="kinds">
+          <label><input type="radio" name="kind" value="뮤직비디오"><span>뮤직비디오</span></label>
+          <label><input type="radio" name="kind" value="커머셜" checked><span>커머셜</span></label>
+          <label><input type="radio" name="kind" value="AI 영상"><span>AI 영상</span></label>
+          <label><input type="radio" name="kind" value="아직 모르겠어요"><span>아직 모르겠어요</span></label>
+        </div>
+      </fieldset>
+      <div class="two">
+        <div class="f"><label for="q-date">희망 납품 시기</label><input id="q-date" name="date" placeholder="예: 3월 말"></div>
+        <div class="f"><label for="q-budget">예산 범위</label><input id="q-budget" name="budget" placeholder="정해지지 않았으면 비워 두세요"></div>
+      </div>
+      <div class="f"><label for="q-msg">어떤 영상인가요? <b>*</b></label><textarea id="q-msg" name="msg" placeholder="목적, 보는 사람, 쓰는 곳, 참고 영상 링크 등 아는 만큼 적어 주세요."></textarea></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn send" type="submit">메일로 보내기</button>
+      <div class="done" id="done" role="status">
+        <p>메일 앱에 문의 내용을 채워 두었어요. 메일 앱에서 보내기를 눌러야 전송됩니다. 메일 앱이 열리지 않았다면 내용을 복사해서 showmoys1@gmail.com으로 보내 주세요.</p>
+        <button class="btn" type="button" id="copyBody">문의 내용 복사</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="index.html"><i></i>MOYS</a>
+    <dl>
+      <dt>이메일</dt><dd>showmoys1@gmail.com</dd>
+      <dt>주소</dt><dd>경기도 파주시 동패로63번길 11</dd>
+      <dt>사업자등록번호</dt><dd>826-01-03628</dd>
+    </dl>
+    <span>© 2026 MOYS</span>
+  </div>
+</footer>
+
+<script src="works-data.js"></script>
+<script src="site.js"></script>
+<script>
+{
+  const TO = "showmoys1@gmail.com";
+  const form = document.getElementById("form"), err = document.getElementById("err"), done = document.getElementById("done");
+  const val = id => document.getElementById(id).value.trim();
+  let body = "";
+
+  /* 쓰던 내용 기억 (같은 브라우저에서만) */
+  const ids = ["q-name", "q-org", "q-reach", "q-date", "q-budget", "q-msg"];
+  try {
+    const saved = JSON.parse(localStorage.getItem("moys-inquiry") || "{}");
+    for (const id of ids) if (saved[id]) document.getElementById(id).value = saved[id];
+  } catch (e) {}
+  form.addEventListener("input", () => {
+    try { localStorage.setItem("moys-inquiry", JSON.stringify(Object.fromEntries(ids.map(id => [id, document.getElementById(id).value])))); } catch (e) {}
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const missing = [["q-name", "이름"], ["q-reach", "연락처"], ["q-msg", "영상 내용"]].filter(([id]) => !val(id));
+    if (missing.length) {
+      err.textContent = missing.map(m => m[1]).join(", ") + "을(를) 적어 주세요.";
+      document.getElementById(missing[0][0]).focus();
+      return;
+    }
+    err.textContent = "";
+    const kind = form.querySelector("input[name=kind]:checked")?.value || "";
+    body = [
+      `이름: ${val("q-name")}`,
+      `회사·소속: ${val("q-org") || "-"}`,
+      `연락처: ${val("q-reach")}`,
+      `영상 분야: ${kind}`,
+      `희망 납품 시기: ${val("q-date") || "-"}`,
+      `예산 범위: ${val("q-budget") || "-"}`,
+      "",
+      val("q-msg"),
+    ].join("\n");
+    const subject = `[MOYS 문의] ${kind} - ${val("q-org") || val("q-name")}`;
+    done.classList.add("on");
+    location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+  const copyBody = document.getElementById("copyBody");
+  copyBody.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(body); copyBody.textContent = "복사됨"; }
+    catch (e) { copyBody.textContent = "복사하지 못했어요. 직접 선택해 복사해 주세요"; }
+    setTimeout(() => { copyBody.textContent = "문의 내용 복사"; }, 2500);
+  });
+}
+</script>
+</body>
+</html>
