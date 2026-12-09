@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MOYS 포트폴리오</title>
-<meta name="claude:search" content="영상 프로덕션 MOYS의 포트폴리오 홈페이지. 해질녘 들판의 트랙터를 카메라 뷰파인더로 담은 큰 장면 위에 'Stories in Motion' 제목이 놓이고, 아래로 작업 영상, 소개, 분야, 제작 과정, 연락처가 이어집니다. 상단 메뉴로 Works, About, Process, Contact 페이지로 이동합니다. 영상 제작사 웹사이트, 비디오 포트폴리오.">
+<meta name="claude:search" content="영상 프로덕션 MOYS의 포트폴리오 홈페이지. 해질녘 들판의 트랙터를 카메라 뷰파인더로 담은 큰 장면 위에 'Stories in Motion' 제목이 놓이고, 아래로 흰색 클라이언트 로고가 천천히 흐르는 띠, 작업 영상, 소개, 분야, 제작 과정, 연락처가 이어집니다. 상단 메뉴로 Works, About, Process, Contact 페이지로 이동합니다. 영상 제작사 웹사이트, 비디오 포트폴리오.">
 <meta name="description" content="기업 포트폴리오 및 커머셜 영상 제작 스튜디오 MOYS">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
@@ -98,6 +98,38 @@
     <p class="sub">Beyond the Frame, Film What Matters.</p>
     <p class="ko">기획부터 촬영, 편집, 납품까지. 클라이언트가 고민하고 준비하는 시간을 MOYS가 대신합니다.</p>
     <div class="row"><a class="btn fill" href="works.html">작업 보기</a><a class="btn ghost" href="contact.html">프로젝트 문의</a></div>
+  </div>
+</section>
+
+<style>
+.clients{background:#050506;color:#fff;padding-block:clamp(48px,6vw,88px)}
+.clients h2{font:800 clamp(28px,3.4vw,40px)/1 Archivo,sans-serif;letter-spacing:-.02em;color:#fff;padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto clamp(32px,4vw,56px)}
+.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ltrack{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq:hover .ltrack{animation-play-state:paused}
+.set{display:flex;align-items:center;gap:clamp(64px,8vw,136px);padding:0 clamp(64px,8vw,136px) 0 0;margin:0;list-style:none}
+.set li{flex:none;display:flex;align-items:center;height:104px}
+.set img{height:calc(var(--h) * 1.15px);width:auto;opacity:.72;transition:opacity .3s}
+.set li:hover img{opacity:1}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(max-width:600px){.set img{height:calc(var(--h) * .66px)}.set li{height:64px}}
+@media (prefers-reduced-motion:reduce){.ltrack{width:auto;justify-content:center}.set{flex-wrap:wrap;justify-content:center;gap:40px 64px;padding:0 16px}.set[aria-hidden]{display:none}.marq{-webkit-mask-image:none;mask-image:none}}
+</style>
+<section class="clients" aria-labelledby="clients-h">
+  <h2 id="clients-h">Clients</h2>
+  <div class="marq">
+    <div class="ltrack">
+    <!-- 클라이언트 로고: clients 폴더에 흰색 PNG를 넣고 아래에 한 줄 추가하세요.
+         --h 숫자는 로고 높이(px)예요. 로고끼리 크기가 비슷해 보이도록 조절하면 됩니다. -->
+    <ul class="set" id="clientSet">
+      <li><img src="clients/nh-white.png" alt="NH농협은행" style="--h:63"></li>
+      <li><img src="clients/shinhan-white.png" alt="신한은행" style="--h:47"></li>
+      <li><img src="clients/gov-white.png" alt="대한민국정부" style="--h:75"></li>
+      <li><img src="clients/benz-white.png" alt="Mercedes-Benz" style="--h:71"></li>
+      <li><img src="clients/tym-white.png" alt="TYM" style="--h:79"></li>
+      <li><img src="clients/gs-white.png" alt="GS건설" style="--h:49"></li>
+    </ul>
+    </div>
   </div>
 </section>
 
@@ -237,6 +269,13 @@
 <script src="site.js"></script>
 <script>
 {
+  /* 로고 띠가 끊김 없이 이어지도록 같은 목록을 한 번 더 붙임 */
+  const set = document.getElementById("clientSet");
+  const copy = set.cloneNode(true);
+  copy.removeAttribute("id");
+  copy.setAttribute("aria-hidden", "true");
+  for (const img of copy.querySelectorAll("img")) img.alt = "";
+  set.after(copy);
   /* 메인 영상: 파일이 없으면 숨기고 일러스트를 보여 줌 */
   const v = document.getElementById("heroVideo");
   v.addEventListener("error", () => v.remove());
