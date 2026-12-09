@@ -38,7 +38,7 @@
   window.MOYS_renderWorks = (el, list) => {
     el.innerHTML = list.length
       ? list.map(w => cardHTML(w, WORKS.indexOf(w))).join("")
-      : `<p class="lead">이 분류에는 아직 영상이 없어요.</p>`;
+      : `<p class="lead" style="grid-column:1/-1;margin:0;padding:48px 0">새 작업을 준비하고 있습니다. 곧 이곳에서 보실 수 있어요.</p>`;
     fixThumbs(el);
   };
 
