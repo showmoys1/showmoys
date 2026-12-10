@@ -96,6 +96,18 @@
     for (const el of els) io.observe(el);
   };
 
+  /* 모든 페이지 공통: 스크롤 등장 효과를 줄 요소들 (메인 첫 화면 영상은 제외) */
+  window.MOYS_reveal([
+    ".phero h1", ".phero p",
+    ".clients h2", ".marq",
+    ".band h2", ".band .lead", ".idt .stmt", ".head > .links", ".head > a.more",
+    ".bar", ".grid > *",
+    ".ab > div > p", ".times > li", ".ways > article", ".svc > article", ".track > li",
+    ".steps > li", ".check > li", ".prep .wrap > div > p",
+    ".info > *", ".ct > form",
+    ".cta .mail", ".cta .row"
+  ]);
+
   /* 메인 장면의 들판 고랑 */
   const fur = document.getElementById("furrows");
   if (fur) {
