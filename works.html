@@ -45,6 +45,19 @@
 .reel .ph span{display:block;margin-top:10px;color:#d6d6d6;font:500 clamp(14px,1.5vw,18px)/1.3 Archivo,Pretendard,sans-serif;letter-spacing:.01em}
 .snd{position:absolute;right:clamp(44px,6.4vw,84px);bottom:clamp(40px,6vw,80px);z-index:2;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(10,10,10,.7);color:#fff;font:600 14px/1 Pretendard,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
 .snd:hover{background:var(--acc);color:var(--on-acc)}
+.rnav{position:absolute;top:50%;z-index:3;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 22px;border-radius:999px;border:0;background:rgba(10,10,10,.72);color:#fff;font:800 18px/1 Archivo,Pretendard,sans-serif;cursor:pointer;backdrop-filter:blur(6px);opacity:0;translate:0 -50%;transition:opacity .45s,background .25s,color .25s,transform .25s}
+.rnav.next{right:clamp(20px,3vw,40px)}
+.rnav.prev{left:clamp(20px,3vw,40px)}
+.rnav svg{width:22px;height:22px;transition:transform .25s}
+.rnav:hover{background:var(--acc);color:var(--on-acc)}
+.rnav.next:hover svg{transform:translateX(4px)}
+.rnav.prev:hover svg{transform:translateX(-4px)}
+.reel:hover .rnav,.reel:focus-within .rnav,.reel.show .rnav{opacity:1}
+.reel[data-dir=next]>*:not(.rnav){animation:reelIn .55s cubic-bezier(.22,.61,.36,1)}
+.reel[data-dir=prev]>*:not(.rnav){animation:reelInL .55s cubic-bezier(.22,.61,.36,1)}
+@keyframes reelIn{from{opacity:0;transform:translateX(40px)}}
+@keyframes reelInL{from{opacity:0;transform:translateX(-40px)}}
+@media(max-width:600px){.rnav{min-height:44px;padding:0 14px;font-size:15px}}
 .wk .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,32px);margin-top:clamp(28px,3.6vw,48px)}
 @media(max-width:560px){.wk .grid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -126,9 +139,14 @@
     } else {
       reelEl.innerHTML = overlay;
     }
+    /* 쇼릴 좌우 이동 버튼: 다음 탭이 있으면 오른쪽, 이전 탭이 있으면 왼쪽에 나타남 */
+    const i = tabs.indexOf(current);
+    const arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d === "next" ? "M5 12h13M13 6l6 6-6 6" : "M19 12H6M11 6l-6 6 6 6"}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    if (i > 0) reelEl.insertAdjacentHTML("beforeend", `<button class="rnav prev" type="button" data-go="${esc(tabs[i - 1])}" aria-label="${esc(tabs[i - 1])} 쇼릴로 이동">${arrow("prev")}${esc(tabs[i - 1])}</button>`);
+    if (i < tabs.length - 1) reelEl.insertAdjacentHTML("beforeend", `<button class="rnav next" type="button" data-go="${esc(tabs[i + 1])}" aria-label="${esc(tabs[i + 1])} 쇼릴로 이동">${esc(tabs[i + 1])}${arrow("next")}</button>`);
   };
   /* 터치 화면(마우스 없음)에서는 한 번 누르면 문구가 보이고, 다시 누르면 사라짐 */
-  if (matchMedia("(hover: none)").matches) reelEl.addEventListener("click", () => reelEl.classList.toggle("show"));
+  if (matchMedia("(hover: none)").matches) reelEl.addEventListener("click", e => { if (!e.target.closest(".rnav, .snd")) reelEl.classList.toggle("show"); });
 
   const draw = () => {
     tabsEl.innerHTML = tabs.map(t => {
@@ -140,13 +158,23 @@
     window.MOYS_renderWorks(list, WORKS.filter(w => w.category === current));
   };
 
-  tabsEl.addEventListener("click", e => {
-    const b = e.target.closest("button[data-tab]");
-    if (!b || b.dataset.tab === current) return;
-    current = b.dataset.tab;
+  const go = t => {
+    if (!t || t === current || !tabs.includes(t)) return;
+    reelEl.dataset.dir = tabs.indexOf(t) > tabs.indexOf(current) ? "next" : "prev";
+    current = t;
     try { sessionStorage.setItem("moys-tab", current); } catch (e) {}
     history.replaceState(null, "", "#" + hashFor(current));
     draw();
+  };
+  tabsEl.addEventListener("click", e => {
+    const b = e.target.closest("button[data-tab]");
+    if (b) go(b.dataset.tab);
+  });
+  reelEl.addEventListener("click", e => {
+    const b = e.target.closest(".rnav");
+    if (!b) return;
+    e.stopPropagation();
+    go(b.dataset.go);
   });
   window.addEventListener("hashchange", () => {
     const t = tabs.find(t => "#" + hashFor(t) === location.hash);
