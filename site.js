@@ -108,6 +108,24 @@
     ".cta .mail", ".cta .row"
   ]);
 
+  /* 페이지 전환: 사이트 안의 다른 페이지로 가는 링크를 누르면 검게 덮은 뒤 이동 */
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.addEventListener("click", e => {
+    if (reduceMotion || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || /^(mailto|tel|javascript):/i.test(href)) return;
+    let url;
+    try { url = new URL(href, location.href); } catch (err) { return; }
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.search === location.search) return;
+    e.preventDefault();
+    document.documentElement.classList.add("pt-leave");
+    setTimeout(() => { location.href = url.href; }, 430);
+  });
+  window.addEventListener("pageshow", e => { if (e.persisted) document.documentElement.classList.remove("pt-leave"); });
+
   /* 메인 장면의 들판 고랑 */
   const fur = document.getElementById("furrows");
   if (fur) {
