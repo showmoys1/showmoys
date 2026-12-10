@@ -27,6 +27,6 @@ window.MOYS_WORKS = [
    둘 다 비어 있거나 파일이 아직 없으면 빈 화면에 마우스를 올렸을 때 제목만 보여요. */
 
 window.MOYS_REELS = {
-  "Works": { file: "reel-works.mp4", youtube: "", desc: "기업 행사, 교육, 인터뷰, TVC", sub: "Commercial, Brand Film, Music Video ETC" },
+  "Works": { file: "reel-works.mp4", youtube: "", desc: "커머셜, 브랜드필름, 뮤직비디오, 행사, 교육 등", sub: "Commercial, Brand Film, Music Video ETC" },
   "A.I":   { file: "reel-ai.mp4",    youtube: "", desc: "", sub: "" },
 };
