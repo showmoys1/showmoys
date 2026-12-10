@@ -23,9 +23,10 @@ window.MOYS_WORKS = [
    - file    : 저장소에 올린 영상 파일 이름 (예: "reel-works.mp4"). 소리 없이 반복 재생되고 '소리 켜기' 버튼이 생겨요.
    - youtube : YouTube 영상 주소의 v= 뒤 11자리
    - desc    : 탭 아래에 보일 한 줄 설명 (비워 둬도 돼요)
-   둘 다 비어 있거나 파일이 아직 없으면 '쇼릴 준비 중' 화면이 보여요. */
+   - sub     : 쇼릴에 마우스를 올렸을 때 제목 아래 뜨는 문구 (비워 둬도 돼요)
+   둘 다 비어 있거나 파일이 아직 없으면 빈 화면에 마우스를 올렸을 때 제목만 보여요. */
 
 window.MOYS_REELS = {
-  "Works": { file: "reel-works.mp4", youtube: "", desc: "기업 행사, 교육, 인터뷰, TVC" },
-  "A.I":   { file: "reel-ai.mp4",    youtube: "", desc: "" },
+  "Works": { file: "reel-works.mp4", youtube: "", desc: "기업 행사, 교육, 인터뷰, TVC", sub: "Commercial, Brand Film, Music Video ETC" },
+  "A.I":   { file: "reel-ai.mp4",    youtube: "", desc: "", sub: "" },
 };
