@@ -105,8 +105,7 @@
 .clients{background:#050506;color:#fff;padding-block:clamp(48px,6vw,88px)}
 .clients h2{font:800 clamp(28px,3.4vw,40px)/1 Archivo,sans-serif;letter-spacing:-.02em;color:#fff;padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto clamp(32px,4vw,56px)}
 .marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.ltrack{display:flex;width:max-content;animation:marq 38s linear infinite}
-.marq:hover .ltrack{animation-play-state:paused}
+.ltrack{display:flex;width:max-content;animation:marq 38s linear infinite;will-change:transform}
 .set{display:flex;align-items:center;gap:clamp(64px,8vw,136px);padding:0 clamp(64px,8vw,136px) 0 0;margin:0;list-style:none}
 .set li{flex:none;display:flex;align-items:center;height:104px}
 .set img{height:calc(var(--h) * 1.15px);width:auto;opacity:.72;transition:opacity .3s}
@@ -269,13 +268,31 @@
 <script src="site.js"></script>
 <script>
 {
-  /* 로고 띠가 끊김 없이 이어지도록 같은 목록을 한 번 더 붙임 */
+  /* 로고 띠: 화면 폭보다 넉넉하게 로고 묶음을 이어 붙여, 끝과 처음이 맞닿은 채 무한히 흐르게 함 */
   const set = document.getElementById("clientSet");
-  const copy = set.cloneNode(true);
-  copy.removeAttribute("id");
-  copy.setAttribute("aria-hidden", "true");
-  for (const img of copy.querySelectorAll("img")) img.alt = "";
-  set.after(copy);
+  const track = set.parentElement;
+  const SPEED = 70; /* 1초에 움직이는 거리(px). 숫자를 키우면 빨라져요 */
+  let lastW = 0;
+  const buildLoop = () => {
+    const vw = track.parentElement.clientWidth;
+    const setW = set.getBoundingClientRect().width;
+    if (!setW || vw === lastW) return;
+    lastW = vw;
+    for (const c of track.querySelectorAll(".set[aria-hidden]")) c.remove();
+    const perHalf = Math.max(1, Math.ceil(vw / setW));
+    for (let i = 1; i < perHalf * 2; i++) {
+      const copy = set.cloneNode(true);
+      copy.removeAttribute("id");
+      copy.setAttribute("aria-hidden", "true");
+      for (const img of copy.querySelectorAll("img")) img.alt = "";
+      track.append(copy);
+    }
+    track.style.animationDuration = (setW * perHalf / SPEED) + "s";
+  };
+  const imgs = [...set.querySelectorAll("img")];
+  Promise.all(imgs.map(img => img.complete ? null : new Promise(r => { img.addEventListener("load", r, { once: true }); img.addEventListener("error", r, { once: true }); }))).then(buildLoop);
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(buildLoop, 150); });
   /* 메인 영상: 파일이 없으면 숨기고 일러스트를 보여 줌 */
   const v = document.getElementById("heroVideo");
   v.addEventListener("error", () => v.remove());
