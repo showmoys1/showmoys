@@ -1,11 +1,9 @@
 /* MOYS 공통 스타일 — 모든 페이지가 함께 씁니다.
    VOICE  occasion: a studio's front door, confident and quiet
    IDEA   a camera viewfinder mid-take: REC light, running timecode, frame corners
-   COLOUR white / near-black ground, black ink, REC red as the one accent; title bands keep the dusk palette
+   COLOUR black ground, white ink, yellow #ffd60a as the one accent (black & yellow theme on every page)
    TYPE   Archivo 800 for English display + Pretendard for Korean */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5a5a5a,#a9a9ad);--line:light-dark(#e4e4e4,#2a2a2d);--card:light-dark(#f3f3f3,#19191b);--red:#e5262a}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f2f2f2;--mute:#a3a3a3;--line:#2a2a2a;--card:#141414;--acc:#ffd60a;--on-acc:#0a0a0a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:68px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
@@ -16,24 +14,25 @@ h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
 .en{font-family:Archivo,Pretendard,system-ui,sans-serif}
 .band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
-.more{font-weight:700;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px;white-space:nowrap}
+.more{font-weight:700;text-decoration:none;border-bottom:2px solid var(--acc);padding-bottom:2px;white-space:nowrap}
 .lead{color:var(--mute);font-size:17px;max-width:36em;margin:16px 0 0}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.cta :focus-visible{outline-color:var(--on-acc)!important}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* 상단 메뉴 */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(18px,4vw,48px);height:64px;padding-inline:max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:8px;font:800 22px/1 Archivo,sans-serif;letter-spacing:.02em;text-decoration:none;flex:none}
-.logo i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
 .nav{display:flex;gap:clamp(14px,2.6vw,32px);font-weight:600;font-size:15px;overflow-x:auto;scrollbar-width:none}
 .nav a{flex:none;position:relative;text-decoration:none;padding:20px 0;color:var(--mute)}
 .nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
-.nav a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:2px;background:var(--red)}
+.nav a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:2px;background:var(--acc)}
 @media(max-width:420px){.nav{font-size:14px;gap:12px}.logo{font-size:19px}}
 
 /* 서브 페이지 제목 띠 (뷰파인더) */
-.phero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#101833 0%,#2a2858 55%,#7a4a6a 88%,#b8606a 100%);padding:clamp(96px,13vw,150px) max(5vw,16px) clamp(56px,7vw,84px)}
+.phero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 85% 120%,rgba(255,214,10,.22),transparent 60%),#050505;border-bottom:1px solid var(--line);padding:clamp(96px,13vw,150px) max(5vw,16px) clamp(56px,7vw,84px)}
 .phero h1{font:800 clamp(52px,8vw,108px)/.95 Archivo,sans-serif;letter-spacing:-.03em}
 .phero p{margin:16px 0 0;font-size:clamp(16px,1.6vw,19px);opacity:.9;max-width:34em}
 .vf{position:absolute;inset:clamp(14px,2.4vw,28px);pointer-events:none}
@@ -44,7 +43,7 @@ h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
 .vf b:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
 .hud{position:absolute;top:clamp(26px,3.6vw,46px);right:clamp(30px,4.6vw,64px);display:flex;align-items:center;gap:14px;font:500 15px/1 Archivo,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
 .rec{display:flex;align-items:center;gap:7px;font-weight:800}
-.rec i{width:11px;height:11px;border-radius:50%;background:var(--red);animation:blink 1.2s steps(2,start) infinite}
+.rec i{width:11px;height:11px;border-radius:50%;background:var(--acc);animation:blink 1.2s steps(2,start) infinite}
 @keyframes blink{to{visibility:hidden}}
 @media(max-width:600px){.hud{font-size:13px;gap:10px}}
 
@@ -59,7 +58,8 @@ h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .play{position:absolute;left:50%;top:50%;width:58px;height:58px;translate:-50% -50%;border-radius:50%;background:rgba(17,17,17,.55);backdrop-filter:blur(4px);display:grid;place-items:center;transition:background .2s,scale .2s}
 .play::after{content:"";margin-left:4px;border-left:16px solid #fff;border-block:10px solid transparent}
-.card:hover .play,.card:focus-visible .play{background:var(--red);scale:1.08}
+.card:hover .play,.card:focus-visible .play{background:var(--acc);scale:1.08}
+.card:hover .play::after,.card:focus-visible .play::after{border-left-color:var(--on-acc)}
 .card:hover img{transform:scale(1.04)}
 .meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;align-items:baseline}
 .meta h3{font-size:18px;font-weight:700;line-height:1.35}
@@ -74,15 +74,15 @@ h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
 .modal .x{position:absolute;top:14px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:1;cursor:pointer}
 
 /* 문의 띠 */
-.cta{background:var(--red);color:#fff}
+.cta{background:var(--acc);color:var(--on-acc)}
 .cta .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
 @media(max-width:760px){.cta .in{grid-template-columns:minmax(0,1fr)}}
-.cta h2{color:#fff;font-size:clamp(34px,5vw,60px)}
+.cta h2{color:var(--on-acc);font-size:clamp(34px,5vw,60px)}
 .mail{display:block;margin-top:18px;font:800 clamp(22px,3.2vw,36px)/1.2 Archivo,sans-serif;text-decoration:none;overflow-wrap:anywhere}
 .cta .row{display:flex;flex-wrap:wrap;gap:10px}
-.cta .btn{color:#fff}
-.cta .btn.w{background:#fff;color:#111;border-color:#fff}
-.cta .btn:hover{background:#111;border-color:#111;color:#fff}
+.cta .btn{color:var(--on-acc)}
+.cta .btn.w{background:var(--on-acc);color:var(--acc);border-color:var(--on-acc)}
+.cta .btn:hover{background:#fff;border-color:#fff;color:var(--on-acc)}
 
 /* 하단 정보 */
 .foot{padding:36px max(5vw,16px) 44px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
@@ -96,3 +96,10 @@ h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
 .rv{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.22,.61,.36,1) var(--d,0s),transform 1s cubic-bezier(.22,.61,.36,1) var(--d,0s)}
 .rv.rv-on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* What We Do 칸: 마우스를 올리면 노란색으로 채워지는 효과 */
+.svc article{position:relative;overflow:hidden;isolation:isolate;transition:color .35s,border-color .35s}
+.svc article::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.svc article:hover,.svc article:focus-within{border-color:var(--acc);--ink:var(--on-acc);--mute:#2b2b2b;--bg:var(--acc)}
+.svc article:hover::before,.svc article:focus-within::before{transform:scaleY(1)}
+.svc article h3,.svc article p,.svc article h3 small{transition:color .35s}

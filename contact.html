@@ -47,7 +47,7 @@ form h2{font-size:clamp(26px,3vw,34px)}
 @media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
 .f{display:grid;gap:6px}
 .f label,.f legend{font-size:15px;font-weight:700;padding:0}
-.f label b,.f legend b{color:var(--red)}
+.f label b,.f legend b{color:var(--acc)}
 .f input,.f textarea{width:100%;font-size:16px;line-height:1.5;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
 .f input:focus,.f textarea:focus{border-color:var(--ink);outline:none}
 .f textarea{min-height:150px;resize:vertical}
@@ -56,11 +56,11 @@ fieldset.f{border:0;margin:0;padding:0}
 .kinds label{position:relative;font-weight:600}
 .kinds input{position:absolute;opacity:0;width:1px;height:1px}
 .kinds span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
-.kinds input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.kinds input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
-.err{color:var(--red);font-size:14px;font-weight:600;min-height:1em;margin:0}
-.send{justify-self:start;background:var(--red);border-color:var(--red);color:#fff}
-.send:hover{background:#111;border-color:#111}
+.kinds input:checked+span{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.kinds input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.err{color:var(--acc);font-size:14px;font-weight:600;min-height:1em;margin:0}
+.send{justify-self:start;background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.send:hover{background:#fff;border-color:#fff;color:var(--on-acc)}
 .done{display:none;border:1.5px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--bg)}
 .done.on{display:block}
 .done p{margin:0 0 12px}
