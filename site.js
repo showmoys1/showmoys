@@ -108,7 +108,7 @@
     ".cta .mail", ".cta .row"
   ]);
 
-  /* 페이지 전환: 사이트 안의 다른 페이지로 가는 링크를 누르면 검게 덮은 뒤 이동 */
+  /* 페이지 전환: 사이트 안의 다른 페이지로 가는 링크를 누르면 0.2초 동안 어둡게 덮은 뒤 이동 (나머지는 style.css) */
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.addEventListener("click", e => {
     if (reduceMotion || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -122,7 +122,7 @@
     if (url.pathname === location.pathname && url.search === location.search) return;
     e.preventDefault();
     document.documentElement.classList.add("pt-leave");
-    setTimeout(() => { location.href = url.href; }, 430);
+    setTimeout(() => { location.href = url.href; }, 220);
   });
   window.addEventListener("pageshow", e => { if (e.persisted) document.documentElement.classList.remove("pt-leave"); });
 

@@ -108,11 +108,15 @@ h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
 .svc article h3{color:inherit}
 .svc article h3,.svc article p,.svc article h3 small,.svc article svg *{transition:color .45s cubic-bezier(.22,.61,.36,1),fill .45s cubic-bezier(.22,.61,.36,1),stroke .45s cubic-bezier(.22,.61,.36,1)}
 
-/* 페이지 전환: 링크를 누르면 화면이 검게 덮였다가, 새 페이지가 열리면서 서서히 걷힘 */
-body::after{content:"";position:fixed;inset:0;z-index:100;background:#050505;pointer-events:none;animation:ptOut .7s cubic-bezier(.22,.61,.36,1) .05s both}
-html.pt-leave body::after{pointer-events:auto;cursor:progress;animation:ptIn .45s cubic-bezier(.4,0,.2,1) both}
-@keyframes ptOut{from{opacity:1}to{opacity:0}}
-@keyframes ptIn{from{opacity:0}to{opacity:1}}
-main,body>section,body>header+section{animation:ptRise .8s cubic-bezier(.22,.61,.36,1) both}
-@keyframes ptRise{from{transform:translateY(14px)}}
-@media (prefers-reduced-motion:reduce){body::after{display:none}}
+/* 페이지 전환 (secretlevel.co 방식)
+   1) 링크를 누르면 0.2초 동안 화면이 어둡게 덮임
+   2) 새 페이지가 열리면 어두운 막이 비스듬한 아랫단부터 위로 걷히고,
+      그 아래에서 페이지가 크게 기울어진 채 올라오며 제자리로 돌아옴 (1.3초, expo in-out) */
+html{overflow-x:clip}
+html::after{content:"";position:fixed;inset:0;z-index:15;background:#0b0b0b;pointer-events:none;clip-path:polygon(0% 0%,100% 0%,100% 0%,0% 0%);animation:ptWipe 1.3s cubic-bezier(.87,0,.13,1) .2s both}
+@keyframes ptWipe{from{clip-path:polygon(0% 0%,100% 0%,100% 110%,0% 100%)}to{clip-path:polygon(0% 0%,100% 0%,100% 0%,0% 0%)}}
+.pg{transform-origin:50% 40vh;animation:ptPage 1.3s cubic-bezier(.87,0,.13,1) .2s both}
+@keyframes ptPage{from{transform:translateY(66vh) scale(1.3) rotate(7deg)}to{transform:none}}
+html.pt-leave::after{clip-path:none;pointer-events:auto;cursor:progress;animation:ptFade .2s linear both}
+@keyframes ptFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html::after{display:none}.pg{animation:none}}
