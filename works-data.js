@@ -30,3 +30,10 @@ window.MOYS_REELS = {
   "Film":  { file: "reel-works.mp4", youtube: "", desc: "커머셜, 브랜드필름, 뮤직비디오, 행사, 교육 등", sub: "Commercial, Brand Film, Music Video ETC" },
   "A.I":   { file: "reel-ai.mp4",    youtube: "", desc: "", sub: "" },
 };
+
+/* ───────────── 메인 화면 쇼릴 ─────────────
+   메인 첫 화면 16:9 자리에 소리 없이 계속 반복 재생될 쇼릴이에요. 둘 중 하나만 채우면 돼요.
+   - file    : 저장소에 올린 영상 파일 이름. 기본값은 Film 탭 쇼릴과 같은 파일이에요.
+   - youtube : YouTube 영상 주소의 v= 뒤 11자리 (채우면 file 대신 이걸 씀) */
+
+window.MOYS_HERO = { file: "reel-works.mp4", youtube: "" };

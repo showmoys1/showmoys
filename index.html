@@ -28,7 +28,8 @@
 .herowrap{position:relative;background:#0b0d18}
 .hero{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:#121a33;color:#fff}
 .hero svg,.hero video{position:absolute;inset:0;width:100%;height:100%}
-.hero video{object-fit:cover;background:transparent}
+.hmedia{position:absolute;inset:0}
+.hmedia video,.hmedia iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}
 .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,24,.74) 0%,rgba(8,10,24,.38) 55%,rgba(8,10,24,.08) 100%)}
 .ov,.hcopy{opacity:0;transition:opacity .45s ease}
 .herowrap:hover .ov,.herowrap:hover .hcopy,.herowrap:focus-within .ov,.herowrap:focus-within .hcopy,.herowrap.show .ov,.herowrap.show .hcopy{opacity:1}
@@ -86,9 +87,9 @@
       <g><circle cx="1068" cy="634" r="36" fill="#121219"/><circle cx="1068" cy="634" r="36" fill="none" stroke="#3a3a46" stroke-width="7" stroke-dasharray="7 6"/><circle cx="1068" cy="634" r="14" fill="#2c2c36"/><circle cx="1068" cy="634" r="6" fill="#d8532f"/></g>
     </g>
   </svg>
-  <!-- 메인 영상: 저장소에 hero.mp4 파일을 올리면 여기서 소리 없이 계속 반복 재생돼요.
-       영상 파일이 없으면 위의 일러스트 장면이 대신 보입니다. -->
-  <video id="heroVideo" src="hero.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <!-- 메인 쇼릴: works-data.js 의 MOYS_HERO 에서 정해요 (영상 파일 또는 YouTube).
+       영상이 없으면 위의 일러스트 장면이 대신 보입니다. -->
+  <div id="heroMedia" class="hmedia" aria-hidden="true"></div>
   <div class="ov" aria-hidden="true">
     <div class="vf"><b></b><b></b><b></b><b></b><span class="cross"></span></div>
     <div class="hud"><span class="rec"><i></i>REC</span><span data-tc>00:00:00:00</span></div>
@@ -319,11 +320,28 @@
   Promise.all(imgs.map(img => img.complete ? null : new Promise(r => { img.addEventListener("load", r, { once: true }); img.addEventListener("error", r, { once: true }); }))).then(buildLoop);
   let rt;
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(buildLoop, 150); });
-  /* 메인 영상: 파일이 없으면 숨기고 일러스트를 보여 줌 */
-  const v = document.getElementById("heroVideo");
-  v.addEventListener("error", () => v.remove());
-  if (v.error) v.remove();
-  v.play?.().catch(() => {});
+  /* 메인 쇼릴: 소리 없이 계속 반복 재생. 영상이 없으면 일러스트가 보임 */
+  const HERO = window.MOYS_HERO || {};
+  const media = document.getElementById("heroMedia");
+  let embedOK = true;
+  try { embedOK = window.self === window.top; } catch (err) { embedOK = false; }
+  const ytId = String(HERO.youtube || "").replace(/[^\w-]/g, "");
+  if (ytId && embedOK) {
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&rel=0&playsinline=1&modestbranding=1&disablekb=1&iv_load_policy=3`;
+    f.allow = "autoplay; encrypted-media; picture-in-picture";
+    f.title = "MOYS 쇼릴";
+    f.tabIndex = -1;
+    media.append(f);
+  } else if (HERO.file) {
+    const v = document.createElement("video");
+    Object.assign(v, { muted: true, loop: true, autoplay: true, playsInline: true, preload: "auto" });
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    v.addEventListener("error", () => v.remove());
+    v.src = HERO.file;
+    media.append(v);
+    v.play?.().catch(() => {});
+  }
   /* 터치 화면(마우스 없음)에서는 한 번 누르면 글자가 보이고, 다시 누르면 사라짐 */
   const wrap = document.querySelector(".herowrap");
   if (matchMedia("(hover: none)").matches) {
