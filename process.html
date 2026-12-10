@@ -32,11 +32,14 @@
 </section>
 
 <style>
-.steps{list-style:none;margin:0;padding:0 0 0 46px;position:relative;display:grid;gap:clamp(36px,5vw,56px)}
+.steps{list-style:none;margin:0;padding:0 0 0 46px;position:relative;display:grid;gap:clamp(14px,2vw,22px)}
 .steps::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(180deg,var(--line) 0 10px,transparent 10px 16px)}
-.steps>li{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px clamp(24px,5vw,72px);align-items:start}
-.steps>li::before{content:"";position:absolute;left:-46px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
-.steps>li:last-child::before{background:var(--acc)}
+.steps>li{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px clamp(24px,5vw,72px);align-items:start;padding:clamp(20px,2.4vw,28px);border:1px solid transparent;border-radius:14px;transition:background .35s,border-color .35s}
+.steps>li:hover{background:rgba(255,214,10,.07);border-color:rgba(255,214,10,.35)}
+.steps>li:hover h3{color:var(--acc)}
+.steps h3{transition:color .3s}
+.steps>li::before{content:"";position:absolute;left:-46px;top:calc(clamp(20px,2.4vw,28px) + 6px);width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--acc);transition:background .3s,box-shadow .3s,transform .3s}
+.steps>li:hover::before{background:var(--acc);box-shadow:0 0 0 7px rgba(255,214,10,.18);transform:scale(1.1)}
 @media(max-width:760px){.steps>li{grid-template-columns:minmax(0,1fr)}}
 .steps h3{font-size:clamp(24px,2.8vw,32px);font-weight:800}
 .steps h3 small{display:block;margin-top:6px;font:500 14px/1 Archivo,sans-serif;color:var(--mute);letter-spacing:0}
