@@ -98,8 +98,9 @@ h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 
 /* What We Do 칸: 마우스를 올리면 노란색으로 채워지는 효과 */
-.svc article{position:relative;overflow:hidden;isolation:isolate;transition:color .35s,border-color .35s}
+.svc article{position:relative;overflow:hidden;isolation:isolate;color:var(--ink);transition:color .45s cubic-bezier(.22,.61,.36,1),border-color .45s}
 .svc article::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--acc);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
 .svc article:hover,.svc article:focus-within{border-color:var(--acc);--ink:var(--on-acc);--mute:#2b2b2b;--bg:var(--acc)}
 .svc article:hover::before,.svc article:focus-within::before{transform:scaleY(1)}
-.svc article h3,.svc article p,.svc article h3 small{transition:color .35s}
+.svc article h3{color:inherit}
+.svc article h3,.svc article p,.svc article h3 small,.svc article svg *{transition:color .45s cubic-bezier(.22,.61,.36,1),fill .45s cubic-bezier(.22,.61,.36,1),stroke .45s cubic-bezier(.22,.61,.36,1)}
