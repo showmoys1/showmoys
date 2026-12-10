@@ -25,13 +25,12 @@
 <style>
 .wk{padding-top:clamp(36px,5vw,64px)}
 .wk .wrap{max-width:1650px}
-.tabs{display:flex;align-items:flex-end;gap:clamp(20px,3vw,40px);margin-bottom:clamp(18px,2.4vw,28px)}
+.tabs{display:flex;align-items:flex-end;gap:clamp(32px,4.6vw,68px);margin-bottom:clamp(18px,2.4vw,28px)}
 .tabs button{position:relative;padding:6px 0 12px;border:0;background:none;color:var(--line);font:800 clamp(40px,6vw,72px)/1 Archivo,Pretendard,sans-serif;letter-spacing:-.03em;cursor:pointer;transition:color .3s}
 .tabs button:hover{color:var(--mute)}
 .tabs button[aria-selected=true]{color:var(--ink)}
 .tabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,.61,.36,1)}
 .tabs button[aria-selected=true]::after{transform:none}
-.tabs sup{margin-left:6px;font:600 15px/1 Pretendard,sans-serif;color:var(--mute);vertical-align:top;font-variant-numeric:tabular-nums}
 .wk .desc{margin:0 0 clamp(20px,2.6vw,32px);color:var(--mute);font-size:17px;min-height:1.6em}
 .reel{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(90% 90% at 80% 110%,rgba(255,214,10,.16),transparent 60%),#050505;border:1px solid var(--line)}
 .reel video,.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
@@ -149,10 +148,7 @@
   if (matchMedia("(hover: none)").matches) reelEl.addEventListener("click", e => { if (!e.target.closest(".rnav, .snd")) reelEl.classList.toggle("show"); });
 
   const draw = () => {
-    tabsEl.innerHTML = tabs.map(t => {
-      const n = WORKS.filter(w => w.category === t).length;
-      return `<button type="button" role="tab" aria-selected="${t === current}" data-tab="${esc(t)}">${esc(t)}<sup>${n}</sup></button>`;
-    }).join("");
+    tabsEl.innerHTML = tabs.map(t => `<button type="button" role="tab" aria-selected="${t === current}" data-tab="${esc(t)}">${esc(t)}</button>`).join("");
     descEl.textContent = (REELS[current] && REELS[current].desc) || "";
     drawReel();
     window.MOYS_renderWorks(list, WORKS.filter(w => w.category === current));
