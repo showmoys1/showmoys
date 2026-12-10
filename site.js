@@ -74,6 +74,28 @@
     });
   }
 
+  /* 스크롤 등장 효과: 고른 요소를 숨겨 두었다가 화면에 들어오면 차례로 나타나게 함.
+     같은 묶음 안의 요소들은 0.09초씩 차이를 두고 나타나요. */
+  window.MOYS_reveal = selectors => {
+    if (!("IntersectionObserver" in window)) return;
+    const els = [...new Set(selectors.flatMap(sel => [...document.querySelectorAll(sel)]))];
+    const order = new Map();
+    for (const el of els) {
+      const n = order.get(el.parentElement) || 0;
+      order.set(el.parentElement, n + 1);
+      el.style.setProperty("--d", Math.min(n * 0.09, 0.45) + "s");
+      el.classList.add("rv");
+    }
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    for (const el of els) io.observe(el);
+  };
+
   /* 메인 장면의 들판 고랑 */
   const fur = document.getElementById("furrows");
   if (fur) {

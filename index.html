@@ -293,6 +293,14 @@
   Promise.all(imgs.map(img => img.complete ? null : new Promise(r => { img.addEventListener("load", r, { once: true }); img.addEventListener("error", r, { once: true }); }))).then(buildLoop);
   let rt;
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(buildLoop, 150); });
+  /* 스크롤을 내릴 때 글자와 이미지가 살짝 떠오르며 나타나는 효과 (첫 화면 영상은 제외) */
+  window.MOYS_reveal([
+    ".clients h2", ".marq",
+    ".band h2", ".band .lead", ".head > .links", ".head > a.more",
+    ".grid > *", ".ab > div > p", ".times > li",
+    ".svc > article", ".track > li",
+    ".cta .mail", ".cta .row"
+  ]);
   /* 메인 영상: 파일이 없으면 숨기고 일러스트를 보여 줌 */
   const v = document.getElementById("heroVideo");
   v.addEventListener("error", () => v.remove());
