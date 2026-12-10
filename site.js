@@ -89,7 +89,7 @@
     const io = new IntersectionObserver(entries => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
-        e.target.classList.add("in");
+        e.target.classList.add("rv-on");
         io.unobserve(e.target);
       }
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });

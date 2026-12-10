@@ -94,5 +94,5 @@ h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
 
 /* 스크롤 등장 효과: 화면에 들어올 때 아래에서 살짝 떠오르며 나타남 */
 .rv{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.22,.61,.36,1) var(--d,0s),transform 1s cubic-bezier(.22,.61,.36,1) var(--d,0s)}
-.rv.in{opacity:1;transform:none}
+.rv.rv-on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
