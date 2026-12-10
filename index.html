@@ -319,7 +319,7 @@
   /* 메인 영상: 파일이 없으면 숨기고 일러스트를 보여 줌 */
   const v = document.getElementById("heroVideo");
   v.addEventListener("error", () => v.remove());
-  if (v.error || v.networkState === 3) v.remove();
+  if (v.error) v.remove();
   v.play?.().catch(() => {});
   /* 터치 화면(마우스 없음)에서는 한 번 누르면 글자가 보이고, 다시 누르면 사라짐 */
   const wrap = document.querySelector(".herowrap");

@@ -17,3 +17,15 @@ window.MOYS_WORKS = [
   { id: "Ybt6FJmdg54", title: "농협경제지주 TVC", category: "Works", tag: "TVC" },
   { id: "eemR-mcFDf0", title: "ISEKI 이삭기 및 옥천공장 인터뷰", category: "Works", tag: "인터뷰" },
 ];
+
+/* ───────────── Works 페이지 쇼릴 ─────────────
+   탭(Works, A.I)마다 위쪽 큰 화면에 나올 쇼릴을 정해요. 둘 중 하나만 채우면 돼요.
+   - file    : 저장소에 올린 영상 파일 이름 (예: "reel-works.mp4"). 소리 없이 반복 재생되고 '소리 켜기' 버튼이 생겨요.
+   - youtube : YouTube 영상 주소의 v= 뒤 11자리
+   - desc    : 탭 아래에 보일 한 줄 설명 (비워 둬도 돼요)
+   둘 다 비어 있거나 파일이 아직 없으면 '쇼릴 준비 중' 화면이 보여요. */
+
+window.MOYS_REELS = {
+  "Works": { file: "reel-works.mp4", youtube: "", desc: "기업 행사, 교육, 인터뷰, TVC" },
+  "A.I":   { file: "reel-ai.mp4",    youtube: "", desc: "" },
+};
