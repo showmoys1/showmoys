@@ -24,12 +24,11 @@ h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
 /* 상단 메뉴 */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(22px,4.4vw,60px);height:84px;padding-inline:max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px;font:800 28px/1 Archivo,sans-serif;letter-spacing:.02em;text-decoration:none;flex:none}
-.logo i{width:12px;height:12px;border-radius:50%;background:var(--acc)}
 .nav{display:flex;gap:clamp(16px,3vw,40px);font-weight:600;font-size:17px;overflow-x:auto;scrollbar-width:none}
 .nav a{flex:none;position:relative;text-decoration:none;padding:28px 0;color:var(--mute);transition:color .2s}
 .nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
 .nav a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:18px;height:2px;background:var(--acc)}
-@media(max-width:600px){.top{height:68px;gap:18px}.logo{font-size:22px}.logo i{width:10px;height:10px}.nav{font-size:15px;gap:14px}.nav a{padding:22px 0}.nav a[aria-current=page]::after{bottom:14px}}
+@media(max-width:600px){.top{height:68px;gap:18px}.logo{font-size:22px}.nav{font-size:15px;gap:14px}.nav a{padding:22px 0}.nav a[aria-current=page]::after{bottom:14px}}
 @media(max-width:420px){.nav{font-size:14px;gap:12px}.logo{font-size:19px}}
 
 /* 서브 페이지 제목 띠 (뷰파인더) */
